@@ -32,6 +32,11 @@ namespace FoodGo.CatalogService.Application.Common.Errors
                 "Product.Restaurant.Required",
                 "Restaurant is required.");
 
+        public static Error InvalidCursor =>
+             Error.Validation(
+               "Product.Cursor.Invalid",
+               "The provided cursor is invalid.");
+
         #endregion
 
         #region Business

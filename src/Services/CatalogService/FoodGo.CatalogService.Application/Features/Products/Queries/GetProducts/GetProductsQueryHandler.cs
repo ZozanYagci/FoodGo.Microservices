@@ -1,4 +1,5 @@
 ﻿using FoodGo.CatalogService.Application.Common.DTOs;
+using FoodGo.CatalogService.Application.Common.Errors;
 using FoodGo.CatalogService.Application.Common.Pagination;
 using FoodGo.CatalogService.Application.Common.Results;
 using FoodGo.CatalogService.Application.Interfaces.Repositories;
@@ -30,7 +31,11 @@ namespace FoodGo.CatalogService.Application.Features.Products.Queries.GetProduct
 
             if (!string.IsNullOrWhiteSpace(query.Cursor))
             {
-                ProductCursorCodec.TryDecode(query.Cursor, out cursor);
+                if (!ProductCursorCodec.TryDecode(query.Cursor, out cursor))
+                {
+                    return Result<CursorPagedResult<ProductListResponse>>
+                        .Failure(ProductErrors.InvalidCursor);
+                }
             }
 
             var pageSize = query.PageSize;
